@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DreamWorld AI</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪐</text></svg>">
+<style>
+:root{color-scheme:dark;--p:#a855f7;--b:#38bdf8;--bg:#05020f;--glass:rgba(255,255,255,.07);--t:#f3eeff;--m:#9b92c4;--ln:rgba(255,255,255,.14);--ov:rgba(5,2,15,.92)}
+[data-theme=light]{color-scheme:light;--bg:#f2efff;--glass:rgba(255,255,255,.75);--t:#1e1040;--m:#6a5f99;--ln:rgba(80,40,160,.18);--ov:rgba(242,239,255,.94)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{margin:0;min-height:100%;font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:radial-gradient(circle at 20% -10%,#4c1d95aa,transparent 50%),radial-gradient(circle at 90% 10%,#0369a1aa,transparent 45%),var(--bg) fixed}
+#hd,#app,#ft{max-width:520px;margin:0 auto}
+#hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:var(--ov);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+#hd h1{flex:1;margin:0;font-size:18px;background:linear-gradient(90deg,var(--p),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+button{font:inherit;color:inherit;border:1px solid var(--ln);border-radius:12px;padding:10px 14px;background:var(--glass);cursor:pointer;transition:.2s}
+button:hover{border-color:var(--p);box-shadow:0 0 14px var(--p)}button:active{transform:scale(.95)}
+.pri{background:linear-gradient(135deg,var(--p),var(--b));color:#fff;border:0;font-weight:700}
+.pad{padding:14px 14px calc(150px + env(safe-area-inset-bottom,0px));animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}@keyframes spin{to{transform:rotate(360deg)}}
+.sp{width:44px;height:44px;margin:60px auto;border:4px solid var(--ln);border-top-color:var(--p);border-radius:50%;animation:spin .7s linear infinite}
+#splash{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:10px;background:var(--bg);font-size:26px;font-weight:800;transition:opacity .5s}
+#splash.hide{opacity:0}#splash .sp{margin:10px}
+.sub{color:var(--m);font-size:13px}.c{text-align:center}h3{margin:16px 0 8px}
+.card{background:var(--glass);border:1px solid var(--ln);border-radius:18px;padding:14px;margin:12px 0;display:grid;gap:10px;backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.card h3,.card h2{margin:0}
+.hero{text-align:center}.pl{width:220px;height:220px;margin:-10px auto -20px;display:block;filter:drop-shadow(0 0 30px var(--p))}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--glass);color:var(--t);font:inherit}
+select option{color:#111}
+.row{display:flex;gap:8px;flex-wrap:wrap}.item{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{padding:8px 12px;border-radius:99px;font-size:13px}.chip.on{background:linear-gradient(135deg,var(--p),var(--b));color:#fff;border:0}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--b))}
+.wg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.wg canvas{width:100%;border-radius:14px;border:1px solid var(--ln);cursor:pointer;transition:transform .2s}.wg canvas:hover{transform:translateY(-3px) scale(1.02)}
+.vw{width:100%;border-radius:16px;border:1px solid var(--p);box-shadow:0 0 24px var(--p)}
+.tile{display:grid;gap:6px;justify-items:start;padding:16px;border-radius:18px;font-weight:700;text-align:left;margin:10px 0;width:100%;background:linear-gradient(145deg,#2a1260,#0a0630);color:#fff;border:1px solid var(--p)}
+.tile i{font-style:normal;font-size:28px}.tile small{font-weight:400;opacity:.7}
+.prem{background:linear-gradient(135deg,#6d28d9aa,#0369a1aa)}
+.ad{border:1px dashed var(--ln);border-radius:14px;padding:12px;margin:12px 0;color:var(--m);font-size:13px;position:relative;text-align:center}
+.ad small{position:absolute;top:3px;left:10px;font-size:9px;text-transform:uppercase}
+#ft{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;z-index:6;background:var(--ov);backdrop-filter:blur(12px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#bn{padding:6px 10px 0}#bn .ad{margin:0}
+.nav{display:flex;border-top:1px solid var(--ln)}.nav button{flex:1;border:0;border-radius:0;background:none;font-size:11px;color:var(--m);display:grid;gap:2px;padding:8px 0}.nav span{font-size:19px}.nav .on{color:var(--p)}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,10,.85);display:grid;place-items:center;padding:20px}
+.ov .box{width:100%;max-width:400px;max-height:90vh;overflow:auto;background:var(--bg);border:1px solid var(--p);border-radius:20px;padding:18px;display:grid;gap:12px;box-shadow:0 0 30px var(--p)}
+.ov .ad{height:200px;display:grid;place-items:center}
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 70px);left:50%;transform:translateX(-50%);z-index:80;background:linear-gradient(135deg,var(--p),var(--b));color:#fff;padding:8px 16px;border-radius:99px;font-weight:700;animation:in .3s;white-space:nowrap}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gr button{font-size:28px;padding:18px 0}
+.lock{opacity:.55}
+</style>
+</head>
+<body>
+<div id="splash">🪐 DreamWorld AI<div class="sp"></div></div>
+<header id="hd"></header>
+<main id="app"></main>
+<div id="ft"><div id="bn" hidden></div><div class="nav" id="nv"></div></div>
+<script>
+const T=()=>new Date().toISOString().slice(0,10),WK=()=>Math.floor(Date.now()/6048e5);
+const P={name:'Dreamer',coins:100,xp:0,streak:0,last:'',worlds:[],chars:[],mis:{d:'',x:{}},wk:{w:0,n:0},st:{w:0,s:0,c:0,f:0},found:[],unl:['Neon Plaza'],prem:0,th:'dark',snd:1,ai:'',fr:[],code:'',ads:{b:0,i:0,r:0,o:0},cons:null,tut:0};
+try{Object.assign(P,JSON.parse(localStorage.getItem('dw')))}catch(e){}
+if(!P.code)P.code=Math.random().toString(36).slice(2,8).toUpperCase();
+const sv=()=>{try{localStorage.setItem('dw',JSON.stringify(P))}catch(e){}};
+const $=s=>document.querySelector(s),app=$('#app'),hd=$('#hd'),q=s=>app.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lv=()=>1+Math.floor(P.xp/100);
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)}
+let AC;function beep(f=520){if(!P.snd)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.12)}catch(e){}}
+function gain(c,x,w){const l=lv();P.coins+=c;P.xp+=x;sv();beep(660);toast(`+${c} 🪙  +${x} XP · ${w}`);if(lv()>l)setTimeout(()=>toast('🎉 Level '+lv()+'!'),1500)}
+const MIS={world:'Create a world',story:'Finish a story',city:'Explore a city location'};
+function mis(id){if(P.mis.d!=T())P.mis={d:T(),x:{}};if(P.mis.x[id])return;P.mis.x[id]=1;gain(20,20,'Mission: '+MIS[id]);if(P.wk.w!=WK())P.wk={w:WK(),n:0};if(++P.wk.n==10)gain(100,60,'Weekly challenge complete');sv()}
+
+/* ===== ADS MODULE (placeholders in browser; Google Mobile Ads SDK + test IDs in the Android build) ===== */
+const ADS={last:0,n:0,ao:0,
+ c(k){P.ads[k]=(P.ads[k]||0)+1;sv()},
+ banner(on){const b=$('#bn');b.hidden=!on||!!P.prem;if(!b.hidden){b.innerHTML='<div class="ad"><small>Ad</small>Adaptive banner (test)</div>';if(Date.now()-(this.bt||0)>60000){this.bt=Date.now();this.c('b')}}},
+ box(l,done){let s=5;const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="box"><div class="ad"><small>${l}</small>Test ad</div><button id="adc" class="pri" disabled style="opacity:.5">Close in 5s</button></div>`;document.body.append(o);
+  const t=setInterval(()=>{s--;const b=o.querySelector('#adc');if(s>0)b.textContent=`Close in ${s}s`;else{clearInterval(t);b.disabled=false;b.style.opacity=1;b.textContent=done?'Claim reward':'Close';b.onclick=()=>{o.remove();done&&done()}}},1000)},
+ nav(){if(P.prem||P.cons===null)return;this.n++;if(this.n%4||Date.now()-this.last<180000)return;this.last=Date.now();this.c('i');this.box('Ad')},
+ reward(cb){this.c('r');this.box('Rewarded video',cb)},
+ native:()=>P.prem?'':'<div class="ad"><small>Sponsored</small>Native ad slot</div>',
+ rev:()=>(P.ads.b*.5+P.ads.i*4+P.ads.r*10+P.ads.o*3)/1000};
+let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(!P.prem&&P.cons!==null&&hid&&Date.now()-hid>3e5&&Date.now()-ADS.ao>144e5){ADS.ao=Date.now();ADS.c('o');ADS.box('App open ad')}});
+
+/* ===== WORLD RENDERING ===== */
+const ENV={Space:['#05010f','#3b0a6b','#38bdf8'],Fantasy:['#1a0b3b','#7e22ce','#fcd34d'],'Cyber City':['#05010f','#0c1a40','#ff2bd6'],Forest:['#021a14','#0b5d3b','#86efac'],Ocean:['#001533','#0077b6','#7df9ff'],'Future World':['#0a0a1f','#4338ca','#a5f3fc']};
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+function scene(c,env,seed,w,h){c.width=w;c.height=h;const x=c.getContext('2d'),[a,b,n]=ENV[env],r=rng(seed),g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,w,h);
+ for(let i=0;i<70;i++){x.fillStyle=`rgba(255,255,255,${r()*.8})`;x.fillRect(r()*w,r()*h*.65,1.6,1.6)}
+ const px=w*(.2+r()*.6),py=h*(.18+r()*.2),pr=h*(.09+r()*.08),rg=x.createRadialGradient(px,py,0,px,py,pr);rg.addColorStop(0,'#fff');rg.addColorStop(.4,n);rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.beginPath();x.arc(px,py,pr,0,7);x.fill();
+ if(env=='Cyber City'||env=='Future World'){for(let i=0;i<12;i++){const bw=w/12,bh=h*(.15+r()*.4);x.fillStyle='#070314';x.fillRect(i*bw,h-bh,bw-2,bh);x.fillStyle=n;for(let k=0;k<14;k++)if(r()>.4)x.fillRect(i*bw+4+r()*(bw-12),h-bh+6+r()*(bh-8),3,3)}}
+ else if(env=='Forest'){for(let i=0;i<20;i++){const tx=r()*w,th=h*(.15+r()*.28);x.fillStyle=`rgb(2,${40+r()*50|0},30)`;x.beginPath();x.moveTo(tx-th/4,h);x.lineTo(tx,h-th);x.lineTo(tx+th/4,h);x.fill()}}
+ else if(env=='Ocean'){for(let i=0;i<5;i++){x.fillStyle=`rgba(0,${80+i*30},${160+i*20},.55)`;x.beginPath();x.moveTo(0,h);for(let k=0;k<=w;k+=8)x.lineTo(k,h*(.62+i*.07)+Math.sin(k/28+i+r()*3)*7);x.lineTo(w,h);x.fill()}}
+ else if(env=='Fantasy'){x.fillStyle='#120633';x.beginPath();x.moveTo(0,h);for(let k=0;k<=w;k+=w/6)x.lineTo(k,h*(.6+r()*.2));x.lineTo(w,h);x.fill();const cx=w*(.3+r()*.4),cw=w*.22;x.fillStyle='#0a0220';x.fillRect(cx,h*.62,cw,h*.38);for(let i=0;i<3;i++){x.fillRect(cx+i*cw/3,h*.55,cw/4,h*.1);x.beginPath();x.moveTo(cx+i*cw/3-3,h*.55);x.lineTo(cx+i*cw/3+cw/8,h*.46);x.lineTo(cx+i*cw/3+cw/4+3,h*.55);x.fill()}}
+ else{for(let i=0;i<4;i++){const cx=r()*w,cy=h*(.55+r()*.35),cr=h*(.05+r()*.1),pg=x.createRadialGradient(cx-cr/3,cy-cr/3,1,cx,cy,cr);pg.addColorStop(0,n);pg.addColorStop(1,'#1a0538');x.fillStyle=pg;x.beginPath();x.arc(cx,cy,cr,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.3)';x.beginPath();x.ellipse(cx,cy,cr*1.7,cr*.35,-.3,0,7);x.stroke()}}}
+function planet(c){const x=c.getContext('2d');c.width=c.height=300;let t=0;(function f(){if(!c.isConnected)return;t+=.012;x.clearRect(0,0,300,300);const g=x.createRadialGradient(120,120,10,150,150,100);g.addColorStop(0,'#c4b5fd');g.addColorStop(.5,'#7c3aed');g.addColorStop(1,'#0b1b5e');
+ x.save();x.beginPath();x.arc(150,150,100,0,7);x.clip();x.fillStyle=g;x.fillRect(0,0,300,300);for(let i=0;i<7;i++){x.fillStyle=i%2?'rgba(56,189,248,.16)':'rgba(255,255,255,.12)';x.beginPath();x.ellipse(150+Math.sin(t+i)*40,60+i*30,130,10+i%3*5,0,0,7);x.fill()}x.restore();
+ x.strokeStyle='rgba(56,189,248,.85)';x.lineWidth=3;x.beginPath();x.ellipse(150,150,145,32,-.4+Math.sin(t)*.06,0,7);x.stroke();requestAnimationFrame(f)})()}
+const FEAT=[{n:'Aurora Spire',env:'Space',seed:11,d:'A drifting crystal spire above a violet nebula.'},{n:'Neon Haven',env:'Cyber City',seed:22,d:'A rain-lit megacity that never sleeps.'},{n:'Echo Garden',env:'Forest',seed:33,d:'Glowing woods where every tree hums.'},{n:'Velvet Reach',env:'Ocean',seed:44,d:'A calm deep-sea world with floating lanterns.'}];
+const NA=['Neon','Crystal','Silent','Aurora','Echo','Nova','Velvet','Solar'],NB=['Haven','Reach','Spire','Hollow','Drift','Expanse','Garden','Harbor'];
+
+/* ===== AVATAR (SVG) ===== */
+const SK=['#ffd7b5','#e8b48a','#c68642','#8d5524','#f1c27d'],HC=['#2b1b17','#7b3f00','#f5d76e','#ff2bd6','#38bdf8'],CL=['#7c3aed','#2563eb','#ec4899','#10b981','#f59e0b'];
+const AO={hair:['Short','Long','Spiky','Bun'],face:['Smile','Cool','Happy'],acc:['None','Glasses','Headphones','Crown ★','Visor ★']};
+function av(a,s=110){const sk=SK[a.sk],hc=HC[a.hc],cl=CL[a.cl];let h='';
+ if(a.hair==1)h+=`<ellipse cx="50" cy="52" rx="29" ry="32" fill="${hc}"/>`;
+ let s1=`<path d="M12 100q0-26 38-26t38 26z" fill="${cl}"/><rect x="43" y="62" width="14" height="16" fill="${sk}"/><circle cx="50" cy="44" r="23" fill="${sk}"/><ellipse cx="42" cy="36" rx="9" ry="6" fill="#fff" opacity=".18"/>`;
+ let hr=[`<path d="M27 44a23 23 0 0 1 46 0q-12-15-23-12T27 44z" fill="${hc}"/>`,`<path d="M26 46a24 24 0 0 1 48 0q-10-16-24-13T26 46z" fill="${hc}"/>`,`<path d="M27 42l6-24 8 14 9-18 9 18 8-14 6 24q-12-10-23-8t-23 8z" fill="${hc}"/>`,`<path d="M27 44a23 23 0 0 1 46 0q-12-15-23-12T27 44z" fill="${hc}"/><circle cx="50" cy="16" r="9" fill="${hc}"/>`][a.hair];
+ let f=`<circle cx="42" cy="46" r="2.6" fill="#111"/><circle cx="58" cy="46" r="2.6" fill="#111"/>`+[`<path d="M43 54q7 7 14 0" stroke="#111" stroke-width="2" fill="none"/>`,`<path d="M44 55h12" stroke="#111" stroke-width="2.4"/>`,`<path d="M43 53q7 11 14 0z" fill="#7f1d1d"/>`][a.face];
+ let ac=['',`<g stroke="#111" stroke-width="2" fill="rgba(125,211,252,.35)"><circle cx="42" cy="46" r="6"/><circle cx="58" cy="46" r="6"/><path d="M48 46h4"/></g>`,`<path d="M25 44a25 25 0 0 1 50 0" stroke="#222" stroke-width="4" fill="none"/><rect x="21" y="42" width="7" height="12" rx="3" fill="#38bdf8"/><rect x="72" y="42" width="7" height="12" rx="3" fill="#38bdf8"/>`,`<path d="M32 24l5-12 6 8 7-11 7 11 6-8 5 12z" fill="#fcd34d" stroke="#b45309"/>`,`<rect x="30" y="39" width="40" height="12" rx="6" fill="#00d4ff" opacity=".75" stroke="#fff"/>`][a.acc];
+ return`<svg width="${s}" height="${s}" viewBox="0 0 100 100">${h+s1+hr+f+ac}</svg>`}
+const myAv=()=>P.chars[0]?av(P.chars[0],46):'🧑‍🚀';
+
+/* ===== STORIES (built-in branching; AI endpoint can extend) ===== */
+const ST={Adventure:{a:['A storm throws your airship onto an unknown island. A river and a ridge lie ahead.',[['Follow the river','b'],['Climb the ridge','c']]],b:['The river leads to a hidden waterfall cave full of glowing gems. You return a legend.',[]],c:['From the ridge you spot a lost village and guide them to safety. They crown you hero.',[]]},
+ Mystery:{a:['A museum lamp flickers and a painting is gone. Two clues: muddy boot prints, a torn ticket.',[['Trace the boot prints','b'],['Check the ticket','c']]],b:['The prints end at the night guard’s locker. He confesses it was a prank for the art club. Case closed.',[]],c:['The ticket shows a time that matches a camera glitch. You catch the thief on the replay.',[]]},
+ Fantasy:{a:['A tiny dragon lands on your shoulder and begs for help finding its egg. A forest and a ruined tower wait.',[['Search the forest','b'],['Search the tower','c']]],b:['Fireflies guide you to a nest of moss. The egg hatches and the dragons become your companions.',[]],c:['In the tower’s attic you find the egg beside an old wizard who teaches you a spell.',[]]},
+ 'Sci-Fi':{a:['Your station AI reports a signal from deep space. You can reply or trace its source.',[['Send a reply','b'],['Trace the source','c']]],b:['The signal answers in a friendly tune. You have made first contact with a peaceful probe.',[]],c:['The trace reveals a stranded ship. Your rescue crew saves 12 travelers.',[]]}};
+
+/* ===== SCREENS ===== */
+let tab='home',sub='w';
+function view(t,fn,b,banner){if(b)ADS.nav();hd.innerHTML=`${b?'<button id="bk">←</button>':''}<h1>${t}</h1><b>🪙 ${P.coins}</b>`;if(b)$('#bk').onclick=b;app.className='pad';ADS.banner(!!banner);app.innerHTML='<div class="sp"></div>';setTimeout(()=>{app.innerHTML='';fn();window.scrollTo(0,0)},220)}
+const back=()=>go(tab);
+function misList(){if(P.mis.d!=T())P.mis={d:T(),x:{}};return Object.entries(MIS).map(([k,v])=>`<div class="card item"><span>${P.mis.x[k]?'✅':'🎯'} ${v}</span><b>+20 🪙</b></div>`).join('')}
+function open(w,saved,i){view(w.n,()=>{app.innerHTML=`<canvas id="cv" class="vw"></canvas><div class="card"><h3>${esc(w.n)}</h3><span class="sub">${w.env}</span><p>${esc(w.d)}</p><div class="row">${saved?`<button id="dl" class="pri">Share image</button><button id="rm">Delete</button>`:`<button id="sa" class="pri">Save to my worlds</button>`}</div></div>`;scene(q('#cv'),w.env,w.seed,360,w.big?640:460);
+ const s=q('#sa');if(s)s.onclick=()=>{if(P.worlds.length>=5&&!P.prem)return toast('Free limit: 5 saved worlds. Premium is unlimited.');P.worlds.unshift(w);sv();toast('Saved');go('explore')};
+ const r=q('#rm');if(r)r.onclick=()=>{P.worlds.splice(i,1);sv();go('explore')};
+ const d=q('#dl');if(d)d.onclick=async()=>{const c=q('#cv');c.toBlob(async b=>{const f=new File([b],'world.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f],title:w.n})}catch(e){}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dreamworld.png';a.click()}})}},back)}
+function home(){app.innerHTML=`<div class="card hero"><canvas id="pl" class="pl"></canvas><div class="item"><div class="item">${myAv()}<div style="text-align:left"><b>${esc(P.name)}</b><div class="sub">Level ${lv()} · 🔥 ${P.streak}</div></div></div><b>🪙 ${P.coins}</b></div><div class="bar"><i style="width:${P.xp%100}%"></i></div><button id="dr" class="pri">${P.last==T()?'✅ Reward claimed today':'🎁 Daily reward'}</button></div>
+ <h3>Featured worlds</h3><div class="wg">${FEAT.map((_,i)=>`<canvas data-f="${i}"></canvas>`).join('')}</div>${ADS.native()}<h3>Daily missions</h3>${misList()}
+ ${P.prem?'':'<div class="card prem"><h3>💎 DreamWorld Premium</h3><span>Ad-free · exclusive avatars · premium city · unlimited worlds</span><button id="gp">See Premium</button></div>'}`;
+ planet(q('#pl'));app.querySelectorAll('[data-f]').forEach(c=>{const f=FEAT[+c.dataset.f];scene(c,f.env,f.seed,200,260);c.onclick=()=>open(f,0)});
+ q('#dr').onclick=()=>{if(P.last==T())return toast('Come back tomorrow');daily()};const g=q('#gp');if(g)g.onclick=()=>view('Premium',premium,back)}
+function daily(){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);const st=P.last==y?P.streak+1:1,base=Math.min(100,20+10*st);
+ const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="box c"><h2>🎁 Daily reward</h2><p class="sub">Day ${st} streak</p><h1 style="margin:0">+${base} 🪙</h1><button id="c1" class="pri">Claim</button><button id="c2">▶ Watch ad to double</button></div>`;document.body.append(o);
+ const done=m=>{P.streak=st;P.last=T();sv();gain(base*m,10,'Daily reward');go('home')};o.querySelector('#c1').onclick=()=>{o.remove();done(1)};o.querySelector('#c2').onclick=()=>{o.remove();ADS.reward(()=>done(2))}}
+function explore(){app.innerHTML=`<div class="row"><button class="chip ${sub=='w'?'on':''}" data-s="w">Worlds</button><button class="chip ${sub=='c'?'on':''}" data-s="c">City</button><button class="chip ${sub=='r'?'on':''}" data-s="r">Ranks</button></div><div id="ex"></div>`;
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sub=b.dataset.s;explore()});const e=q('#ex');
+ if(sub=='w'){e.innerHTML=`<h3>My worlds</h3>${P.worlds.length?`<div class="wg">${P.worlds.map((_,i)=>`<canvas data-m="${i}"></canvas>`).join('')}</div>`:'<div class="card c"><p class="sub">No worlds yet. Create your first one in the Create tab.</p></div>'}<h3>Featured</h3><div class="wg">${FEAT.map((_,i)=>`<canvas data-f="${i}"></canvas>`).join('')}</div>`;
+  e.querySelectorAll('[data-m]').forEach(c=>{const i=+c.dataset.m,w=P.worlds[i];scene(c,w.env,w.seed,200,260);c.onclick=()=>open(w,1,i)});e.querySelectorAll('[data-f]').forEach(c=>{const f=FEAT[+c.dataset.f];scene(c,f.env,f.seed,200,260);c.onclick=()=>open(f,0)})}
+ if(sub=='c'){const L=[['Neon Plaza','🌆',1,0],['Skyport','🛫',2,50],['Crystal Gardens','💎',3,120],['Quantum Lab','🧪',4,200],['Void Arcade','🌌',0,0,1]];
+  e.innerHTML=`<p class="sub">Unlock locations, search them for hidden areas (${P.found.length} found).</p>`+L.map((l,i)=>{const u=P.unl.includes(l[0]),pr=l[4]&&!P.prem;return`<div class="card item ${u?'':'lock'}"><span>${l[1]} <b>${l[0]}</b><br><small class="sub">${l[4]?'Premium location':u?'Unlocked':'Level '+l[2]+' · '+l[3]+' 🪙'}</small></span>${u?`<button data-x="${i}" class="pri">Explore</button>`:`<button data-u="${i}">${pr?'💎':'Unlock'}</button>`}</div>`}).join('');
+  e.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const l=L[+b.dataset.u];if(l[4]){if(!P.prem)return toast('Premium location');}else if(lv()<l[2]||P.coins<l[3])return toast(`Need level ${l[2]} and ${l[3]} coins`);else P.coins-=l[3];P.unl.push(l[0]);sv();beep(700);explore()});
+  e.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>hunt(L[+b.dataset.x][0]))}
+ if(sub=='r'){e.innerHTML=`<div class="card"><h3>Your ranking</h3><div class="item"><span>🏆 ${esc(P.name)}</span><b>Lv ${lv()} · ${P.xp} XP</b></div><div class="item"><span>Worlds created</span><b>${P.st.w}</b></div><div class="item"><span>Stories finished</span><b>${P.st.s}</b></div></div><div class="card c"><p class="sub">Global and weekly rankings need the cloud backend (Cloud Firestore) so other players’ scores can be read. Until it is connected, only your own stats are shown here. No fake players are displayed.</p></div>`}}
+function hunt(name){view(name,()=>{const spot=Math.random()*9|0;let tr=3;app.innerHTML=`<div class="card c"><p>A hidden area is somewhere here. Tap tiles to search.</p><b id="tr">Tries: 3</b></div><div class="gr">${Array(9).fill(0).map((_,i)=>`<button data-i="${i}">❔</button>`).join('')}</div>`;
+  app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(b.disabled)return;b.disabled=true;if(+b.dataset.i==spot){b.textContent='✨';const n=name+' · Secret '+(P.found.length+1);P.st.f++;P.found.push(n);P.st.c++;gain(15,15,'Found a hidden area');mis('city');setTimeout(()=>go('explore'),900);app.querySelectorAll('[data-i]').forEach(x=>x.disabled=true)}
+   else{b.textContent='·';q('#tr').textContent='Tries: '+--tr;if(!tr){P.st.c++;sv();mis('city');toast('Not this time!');setTimeout(()=>go('explore'),900)}}})},()=>go('explore'))}
+function create(){app.innerHTML=`<p class="sub">Build something new.</p><button class="tile" data-c="w"><i>🌍</i>AI World Creator<small>Describe a world and watch it appear</small></button><button class="tile" data-c="a"><i>🧑‍🚀</i>Character Creator<small>Hair, face, clothes, accessories</small></button><button class="tile" data-c="s"><i>📖</i>Story Mode<small>Choose your path</small></button>${ADS.native()}`;
+ app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>({w:worldMaker,a:charMaker,s:stories})[b.dataset.c]())}
+function worldMaker(){view('World Creator',()=>{app.innerHTML=`<div class="card"><textarea id="pr" rows="3" placeholder="Describe your world… e.g. floating islands with glowing waterfalls"></textarea><select id="ev">${Object.keys(ENV).map(k=>`<option>${k}</option>`).join('')}</select><label class="sub"><input type="checkbox" id="bg" style="width:auto" ${P.prem?'':'disabled'}> Large world ${P.prem?'':'(Premium)'}</label><button id="go" class="pri">✨ Generate</button></div><div id="out"></div>`;
+  q('#go').onclick=async()=>{const p=q('#pr').value.trim(),env=q('#ev').value;if(p.length<3)return toast('Describe your world first');const o=q('#out');o.innerHTML='<div class="sp"></div>';const h=hash(p+env);
+   let w={n:NA[h%8]+' '+NB[(h>>3)%8],env,seed:h,big:q('#bg').checked,d:`A ${env.toLowerCase()} world inspired by “${p.slice(0,80)}”.`};
+   if(P.ai)try{const j=await(await fetch(P.ai,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:p,type:env})})).json();if(j.name)w.n=String(j.name).slice(0,40);if(j.description)w.d=String(j.description).slice(0,300)}catch(e){toast('AI server unreachable, used offline generator')}
+   P.st.w++;gain(10,15,'World created');mis('world');open(w,0)}},back)}
+function charMaker(){const a={sk:0,hc:0,cl:0,hair:0,face:0,acc:0};view('Character Creator',()=>{const draw=()=>{const sw=(k,arr)=>arr.map((c,i)=>`<button data-k="${k}" data-v="${i}" style="background:${c};width:34px;height:34px;padding:0;${a[k]==i?'outline:2px solid var(--p)':''}"></button>`).join('');
+  const ch=(k,arr)=>arr.map((c,i)=>`<button class="chip ${a[k]==i?'on':''}" data-k="${k}" data-v="${i}">${c}</button>`).join('');
+  app.innerHTML=`<div class="card c">${av(a,160)}</div><div class="card"><b>Skin</b><div class="row">${sw('sk',SK)}</div><b>Hair style</b><div class="row">${ch('hair',AO.hair)}</div><b>Hair color</b><div class="row">${sw('hc',HC)}</div><b>Face</b><div class="row">${ch('face',AO.face)}</div><b>Clothes</b><div class="row">${sw('cl',CL)}</div><b>Accessory</b><div class="row">${ch('acc',AO.acc)}</div><input id="nm" placeholder="Character name" maxlength="20"><button id="sa" class="pri">Save character</button></div>`;
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=+b.dataset.v;if(k=='acc'&&v>=3&&!P.prem)return toast('Premium accessory');a[k]=v;const n=q('#nm')?q('#nm').value:'';draw();q('#nm').value=n});
+  q('#sa').onclick=()=>{const n=q('#nm').value.trim();if(!n)return toast('Name your character');P.chars.unshift(Object.assign({n},a));sv();toast('Character saved');go('profile')}};draw()},back)}
+function stories(){view('Story Mode',()=>{app.innerHTML=`<p class="sub">Pick a genre.</p>${Object.keys(ST).map(g=>`<button class="tile" data-g="${g}"><i>📖</i>${g}</button>`).join('')}`;app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>play(b.dataset.g,'a'))},create)}
+function play(g,id){view(g,()=>{const n=ST[g][id];app.innerHTML=`<div class="card"><p style="font-size:16px;line-height:1.5">${esc(n[0])}</p>${n[1].map(([l,nx])=>`<button data-n="${nx}">${l}</button>`).join('')}${n[1].length?'':'<h3 class="c">The End</h3><button id="fin" class="pri">Finish story</button>'}</div>`;
+  app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>play(g,b.dataset.n));const f=q('#fin');if(f)f.onclick=()=>{P.st.s++;gain(15,20,'Story finished');mis('story');go('create')}},stories)}
+function missions(){if(P.wk.w!=WK())P.wk={w:WK(),n:0};const B=[['🌍','First World',P.st.w>=1],['🏗️','World Builder',P.st.w>=5],['📖','Storyteller',P.st.s>=3],['🔎','Explorer',P.st.f>=3],['⭐','Level 5',lv()>=5],['🔥','3-day streak',P.streak>=3],['🧑‍🚀','Designer',P.chars.length>=1]];
+ app.innerHTML=`<h3>Daily missions</h3>${misList()}<div class="card"><h3>Weekly challenge</h3><span class="sub">Complete 10 daily missions this week · +100 🪙</span><div class="bar"><i style="width:${Math.min(100,P.wk.n*10)}%"></i></div><b>${Math.min(10,P.wk.n)}/10</b></div><h3>Badges</h3><div class="wg">${B.map(b=>`<div class="card c ${b[2]?'':'lock'}"><div style="font-size:30px">${b[0]}</div><b>${b[1]}</b><small class="sub">${b[2]?'Earned':'Locked'}</small></div>`).join('')}</div>
+ <div class="card c"><button id="ad" class="pri">▶ Watch ad for +25 🪙</button><small class="sub">Coins are given only after the video finishes.</small></div>`;
+ q('#ad').onclick=()=>ADS.reward(()=>gain(25,0,'Rewarded video'))}
+function premium(){app.innerHTML=`<div class="card c prem"><h2>${P.prem?'💎 Premium active (preview)':'💎 DreamWorld Premium'}</h2><span>No ads · exclusive avatar items · premium city location · unlimited and large worlds</span><button id="pm" class="pri">${P.prem?'Turn off preview':'Try premium preview'}</button><small class="sub">This web preview charges nothing. Real subscriptions need Google Play Billing in the Android app.</small></div>`;
+ q('#pm').onclick=()=>{P.prem=P.prem?0:1;sv();premium()}}
+const LEGAL={Privacy:'Your profile, worlds, characters and progress are stored on this device. If you connect an AI server, your world descriptions are sent only to it. The app shows Google AdMob ads and may use your advertising ID according to your consent choice. We do not sell personal data. You can export or delete all data in Profile. Contact: your@email.com',Terms:'Use the app lawfully and respectfully. Virtual coins and XP have no cash value and cannot be redeemed for money. Do not click ads on purpose. Features may change at any time.',Help:'Create worlds, characters and stories from the Create tab, finish daily missions for coins, and unlock city locations in Explore. Questions? Email your@email.com'};
+function profile(){const a=P.ads;app.innerHTML=`<div class="card c">${P.chars[0]?av(P.chars[0],110):'<div style="font-size:60px">🧑‍🚀</div>'}<input id="nm" value="${esc(P.name)}" maxlength="20"><div class="sub">Level ${lv()} · ${P.xp} XP · ${P.coins} 🪙</div></div>
+ <div class="card"><h3>My characters</h3>${P.chars.length?`<div class="row">${P.chars.map((c,i)=>`<div class="c" data-ch="${i}">${av(c,70)}<div class="sub">${esc(c.n)}</div></div>`).join('')}</div>`:'<p class="sub">No characters yet. Make one in Create.</p>'}</div>
+ <div class="card"><h3>Friends</h3><div class="item"><span>Your code <b>${P.code}</b></span><button id="sh">Invite</button></div><div class="row"><input id="fc" placeholder="Friend code" style="flex:1"><button id="fa">Add</button></div>${P.fr.length?P.fr.map(f=>`<div class="item"><span>👤 ${esc(f)}</span></div>`).join(''):'<p class="sub">No friends yet.</p>'}<small class="sub">Visiting friends’ worlds and syncing friends needs the cloud backend. Codes are saved on this device only.</small></div>
+ <div class="card"><h3>Settings</h3><div class="item"><span>Light mode</span><input type="checkbox" id="lt" style="width:auto" ${P.th=='light'?'checked':''}></div><div class="item"><span>Sound</span><input type="checkbox" id="sn" style="width:auto" ${P.snd?'checked':''}></div><input id="ai" placeholder="AI server URL (optional)" value="${esc(P.ai)}"><button id="pmb">💎 Premium</button></div>
+ <div class="card"><h3>Ad performance (estimated)</h3><div class="item"><span>Banner · Interstitial · Rewarded · App open</span><span>${a.b} · ${a.i} · ${a.r} · ${a.o}</span></div><div class="item"><b>Estimated revenue</b><b>$${ADS.rev().toFixed(3)}</b></div><div class="row"><button id="cs">Ad privacy choices</button></div><small class="sub">Placeholder eCPM. Real earnings are only in your AdMob dashboard.</small></div>
+ <div class="card"><h3>Legal &amp; help</h3><div class="row">${Object.keys(LEGAL).map(k=>`<button data-l="${k}">${k}</button>`).join('')}</div></div>
+ <div class="card"><h3>Account &amp; data</h3><p class="sub">Email/Google sign-in and cloud sync need Firebase (not connected in this preview).</p><div class="row"><button id="ex">Export backup</button><button id="im">Import backup</button><button id="dd">Delete account &amp; data</button></div><input type="file" id="fi" accept=".json" hidden></div>`;
+ q('#nm').onchange=e=>{P.name=e.target.value.trim()||'Dreamer';sv()};q('#lt').onchange=e=>{P.th=e.target.checked?'light':'dark';th();sv()};q('#sn').onchange=e=>{P.snd=e.target.checked?1:0;sv()};q('#ai').onchange=e=>{P.ai=e.target.value.trim();sv()};
+ q('#pmb').onclick=()=>view('Premium',premium,back);q('#cs').onclick=consent;
+ app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>view(b.dataset.l,()=>{app.innerHTML=`<div class="card"><p>${esc(LEGAL[b.dataset.l])}</p></div>`},back));
+ app.querySelectorAll('[data-ch]').forEach(c=>c.onclick=()=>{if(confirm('Delete this character?')){P.chars.splice(+c.dataset.ch,1);sv();profile()}});
+ q('#sh').onclick=()=>{const t=`Join me in DreamWorld AI! My friend code: ${P.code}`;navigator.share?navigator.share({text:t}).catch(()=>{}):navigator.clipboard.writeText(t).then(()=>toast('Invite copied'))};
+ q('#fa').onclick=()=>{const c=q('#fc').value.trim().toUpperCase();if(c.length<4||c==P.code||P.fr.includes(c))return toast('Enter a valid friend code');P.fr.push(c);sv();profile()};
+ q('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(P)],{type:'application/json'}));a.download='dreamworld-backup.json';a.click()};
+ q('#im').onclick=()=>q('#fi').click();q('#fi').onchange=async e=>{try{Object.assign(P,JSON.parse(await e.target.files[0].text()));sv();toast('Backup restored');th();profile()}catch(x){toast('Invalid backup file')}};
+ q('#dd').onclick=()=>{if(confirm('Delete your account and ALL data on this device? This cannot be undone.')){localStorage.removeItem('dw');location.reload()}}}
+const th=()=>document.documentElement.dataset.theme=P.th;
+function consent(){const o=document.createElement('div');o.className='ov';o.innerHTML='<div class="box"><h3>Ads &amp; privacy</h3><p class="sub">We show ads to keep DreamWorld AI free. Choose whether ads may be personalized. You can change this any time in Profile.</p><button id="y" class="pri">Personalized ads</button><button id="n">Non-personalized ads</button></div>';document.body.append(o);
+ o.querySelector('#y').onclick=()=>{P.cons=1;sv();o.remove()};o.querySelector('#n').onclick=()=>{P.cons=0;sv();o.remove()}}
+
+/* ===== NAV ===== */
+const TABS=[['home','🏠','Home',home,1],['explore','🧭','Explore',explore,1],['create','✨','Create',create,1],['missions','🎯','Missions',missions,1],['profile','👤','Profile',profile,0]];
+function go(t){tab=t;const T_=TABS.find(x=>x[0]==t);view(t=='home'?'DreamWorld AI':T_[2],T_[3],null,T_[4]);$('#nv').innerHTML=TABS.map(x=>`<button data-t="${x[0]}" class="${x[0]==t?'on':''}"><span>${x[1]}</span>${x[2]}</button>`).join('')}
+$('#nv').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};
+th();go('home');
+setTimeout(()=>{$('#splash').classList.add('hide');setTimeout(()=>$('#splash').remove(),500);if(P.cons===null)consent()},1000);
+</script>
+</body>
+</html>
